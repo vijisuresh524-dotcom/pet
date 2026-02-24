@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPalooza - Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f3f3f3;
+    color:#222;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+    background:#e6e6e6;
+    padding:8px 8%;
+    display:flex;
+    justify-content:flex-start;
+    font-size:14px;
+    color:#333;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    background:#1f4db8;
+    padding:15px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    color:#fff;
+    font-size:22px;
+    font-weight:600;
+}
+
+.search-box{
+    width:35%;
+    padding:10px 15px;
+    border-radius:25px;
+    border:none;
+    outline:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ffd200;
+}
+
+.cart{
+    position:relative;
+}
+
+.cart span{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:#ffd200;
+    color:#000;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:50%;
+}
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb{
+    background:#f5f5f5;
+    padding:12px 8%;
+    font-size:14px;
+}
+
+.breadcrumb a{
+    text-decoration:none;
+    color:#1f4db8;
+}
+
+.breadcrumb span{
+    margin:0 6px;
+}
+
+.current{
+    color:#333;
+    font-weight:500;
+}
+
+/* ================= PAGE TITLE ================= */
+.page-title{
+    background:#f3f3f3;
+    padding:30px 0;
+    border-bottom:1px solid #e0e0e0;
+}
+
+.page-title h1{
+    font-size:28px;
+    font-weight:600;
+}
+
+/* ================= LOGIN SECTION ================= */
+.login-section{
+    padding:50px 8%;
+}
+
+.login-wrapper{
+    background:#fff;
+    border-radius:6px;
+    overflow:hidden;
+}
+
+.login-header{
+    background:#8edb8e;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+}
+
+.login-header h2{
+    font-size:18px;
+    font-weight:600;
+}
+
+.login-content{
+    display:flex;
+    padding:40px;
+}
+
+.login-left,
+.login-right{
+    width:50%;
+}
+
+.login-left label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:6px;
+    font-weight:500;
+}
+
+.login-left label span{
+    color:red;
+}
+
+.login-left input{
+    width:80%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+}
+
+.login-left input:focus{
+    border-color:#1f4db8;
+}
+
+.btn-primary{
+    background:#1f4db8;
+    color:#fff;
+    border:none;
+    padding:10px 25px;
+    margin-top:20px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-primary:hover{
+    background:#163a8a;
+}
+
+.forgot-link{
+    display:block;
+    margin-top:15px;
+    font-size:14px;
+    text-decoration:none;
+    color:#333;
+}
+
+.forgot-link:hover{
+    color:#1f4db8;
+}
+
+.divider{
+    width:1px;
+    background:#ccc;
+    margin:0 30px;
+    position:relative;
+}
+
+.divider span{
+    position:absolute;
+    top:50%;
+    left:-12px;
+    background:#fff;
+    padding:5px 8px;
+    font-size:14px;
+    transform:translateY(-50%);
+}
+
+.login-right p{
+    width:80%;
+    color:#555;
+    line-height:1.6;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#1f4db8;
+    color:#fff;
+    padding:60px 8% 20px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer h3,
+.footer h4{
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.footer ul{
+    list-style:none;
+}
+
+.footer ul li{
+    margin-bottom:8px;
+}
+
+.footer ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.footer ul li a:hover{
+    color:#ffd200;
+}
+
+.social-icons a{
+    margin-right:10px;
+    font-size:18px;
+    text-decoration:none;
+    color:#fff;
+}
+
+.subscribe-box{
+    margin-top:10px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.subscribe-box input{
+    padding:8px;
+    border:none;
+    border-radius:4px;
+}
+
+.subscribe-box button{
+    background:#ffd200;
+    color:#000;
+    border:none;
+    padding:8px;
+    font-weight:600;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:40px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,0.3);
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div>📞 +91-1234567890</div><br>
+    <div>✉ support@petpalooza.com</div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">PetPalooza</div>
+    <input type="text" class="search-box" placeholder="Search for products">
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Log In</a>
+        <div class="cart">
+            <a href="cart.html">🛒</a>
+            <span>1</span>
+        </div>
+    </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span class="current">Login</span>
+</div>
+
+<!-- PAGE TITLE -->
+<section class="page-title">
+    <div class="container">
+        <h1>Account</h1>
+    </div>
+</section>
+
+<!-- LOGIN SECTION -->
+<section class="login-section">
+    <div class="login-wrapper">
+
+        <div class="login-header">
+            <h2>Returning customer</h2>
+            <h2>New customer</h2>
+        </div>
+
+        <div class="login-content">
+
+            <div class="login-left">
+                <form>
+                    <label>Email <span>*</span></label>
+                    <input type="email" required>
+
+                    <label>Password <span>*</span></label>
+                    <input type="password" required>
+
+                    <button type="submit" class="btn-primary">Log in</button>
+
+                    <a href="#" class="forgot-link">Forget your password?</a>
+                </form>
+            </div>
+
+            <div class="divider">
+                <span>Or</span>
+            </div>
+
+            <div class="login-right">
+                <p>
+                    Register with us for a faster checkout,
+                    to track the status of your order and more.
+                </p>
+
+                <button class="btn-primary">Create an account</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div>
+            <h3>PetPalooza</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="#">Dog</a></li>
+                <li><a href="#">Cat</a></li>
+                <li><a href="#">Fish</a></li>
+                <li><a href="#">Hamsters</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Refund Policy</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Subscribe</h4>
+            <div class="social-icons">
+                🌐 📘 📸 ▶
+            </div>
+            <div class="subscribe-box">
+                <input type="email" placeholder="Email">
+                <button>Subscribe Now</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 PetPalooza. All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>

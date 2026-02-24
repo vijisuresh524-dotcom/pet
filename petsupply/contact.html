@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPalooza - Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f3f3f3;
+    color:#222;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+    background:#f1f1f1;
+    padding:8px 8%;
+    font-size:14px;
+    display:flex;
+    justify-content:space-between;
+    color:#333;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    background:#1f4db8;
+    padding:15px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    color:#fff;
+    font-size:22px;
+    font-weight:600;
+}
+
+.search-box{
+    width:35%;
+    padding:10px 15px;
+    border-radius:25px;
+    border:none;
+    outline:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ffd200;
+}
+
+.cart{
+    position:relative;
+}
+
+.cart span{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:#ffd200;
+    color:#000;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:50%;
+}
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb{
+    background:#f5f5f5;
+    padding:12px 8%;
+    font-size:14px;
+}
+
+.breadcrumb a{
+    text-decoration:none;
+    color:#1f4db8;
+}
+
+.breadcrumb span{
+    margin:0 6px;
+}
+
+.current{
+    color:#333;
+    font-weight:500;
+}
+
+/* ================= PAGE TITLE ================= */
+.page-title{
+    background:#f3f3f3;
+    padding:30px 8% 10px;
+}
+
+.page-title h1{
+    font-size:28px;
+    font-weight:700;
+}
+
+/* ================= BROWSE TOPICS ================= */
+.browse-topics{
+    padding:60px 0;
+    background:#f3f3f3;
+}
+
+.section-title{
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:30px;
+}
+
+.topics-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.topic-card{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    transition:0.3s;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.topic-card h3{
+    font-size:16px;
+    color:#1f4db8;
+}
+
+.topic-card:hover{
+    background:#1f4db8;
+    transform:translateY(-5px);
+}
+
+.topic-card:hover h3{
+    color:#fff;
+}
+
+/* ================= GET IN TOUCH ================= */
+.get-touch{
+    padding:60px 0;
+    background:#fff;
+}
+
+.touch-box{
+    background:#f9f9f9;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.07);
+}
+
+.touch-content h2{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.touch-content p{
+    font-size:15px;
+    color:#555;
+    line-height:1.6;
+}
+
+.contact-info p{
+    color:#1f4db8;
+    margin:8px 0;
+}
+
+/* ================= QUICK LINKS ================= */
+.quick-links{
+    background:#f3f3f3;
+    padding:60px 8%;
+}
+
+.quick-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.quick-card{
+    background:#fff;
+    border-radius:14px;
+    padding:20px;
+    border:1px solid #e0e0e0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.quick-card:hover{
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transform:translateY(-4px);
+}
+
+.card-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.card-arrow{
+    background:#1f4db8;
+    color:#fff;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ================= HELP BOX ================= */
+.help-box-section{
+    background:#f3f3f3;
+    padding:20px 8%;
+}
+
+.help-box{
+    background:#fff;
+    border-radius:12px;
+    padding:20px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.help-content{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.help-btn button{
+    background:#1f4db8;
+    color:#fff;
+    border:none;
+    padding:10px 25px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#1f4db8;
+    color:#fff;
+    padding:60px 8% 20px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer h3,
+.footer h4{
+    margin-bottom:15px;
+}
+
+.footer ul{
+    list-style:none;
+}
+
+.footer ul li{
+    margin-bottom:8px;
+}
+
+.footer ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-size:14px;
+}
+
+.footer ul li a:hover{
+    color:#ffd200;
+}
+
+.subscribe-box{
+    margin-top:10px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.subscribe-box input{
+    padding:8px;
+    border:none;
+    border-radius:4px;
+}
+
+.subscribe-box button{
+    background:#ffd200;
+    color:#000;
+    border:none;
+    padding:8px;
+    font-weight:600;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:40px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,0.3);
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div>📞 +91-1234567890</div>
+    <div>✉ support@petpalooza.com</div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">PetPalooza</div>
+    <input type="text" class="search-box" placeholder="Search for products">
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Log In</a>
+        <div class="cart">
+            <a href="cart.html">🛒</a>
+            <span>1</span>
+        </div>
+    </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span class="current">Contact</span>
+</div>
+
+<!-- PAGE TITLE -->
+<section class="page-title">
+    <h1>Contact Us</h1>
+</section>
+
+<!-- BROWSE TOPICS -->
+<section class="browse-topics">
+    <div class="container">
+        <h2 class="section-title">Browse Topics</h2>
+        <div class="topics-grid">
+            <div class="topic-card"><h3>Order related</h3></div>
+            <div class="topic-card"><h3>Return & cancellations related</h3></div>
+            <div class="topic-card"><h3>Payments & refund related</h3></div>
+            <div class="topic-card"><h3>General enquiry</h3></div>
+        </div>
+    </div>
+</section>
+
+<!-- GET IN TOUCH -->
+<section class="get-touch">
+    <div class="container touch-box">
+        <div class="touch-content">
+            <h2>Get in Touch</h2>
+            <p>Our support team is here to help you with any questions or concerns.</p>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+                <p><strong>Email:</strong> support@petpalooza.com</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="quick-links">
+    <div class="container">
+        <h2 class="section-title">Quick Links</h2>
+        <div class="quick-cards">
+            <div class="quick-card">
+                <div class="card-left">🚚 Track order</div>
+                <div class="card-arrow">➜</div>
+            </div>
+            <div class="quick-card">
+                <div class="card-left">📦 Return order</div>
+                <div class="card-arrow">➜</div>
+            </div>
+            <div class="quick-card">
+                <div class="card-left">💬 Chat with vet</div>
+                <div class="card-arrow">➜</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HELP BOX -->
+<section class="help-box-section">
+    <div class="help-box">
+        <div class="help-content">
+            <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" width="40">
+            <div>
+                <h3>Getting help is easy</h3>
+                <p>Sign in to get help with recent orders</p>
+            </div>
+        </div>
+        <div class="help-btn">
+            <button>Sign in</button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <h3>PetPalooza</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Shop</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="#">Dog</a></li>
+                <li><a href="#">Cat</a></li>
+                <li><a href="#">Fish</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Refund Policy</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Subscribe</h4>
+            <div class="subscribe-box">
+                <input type="email" placeholder="Email">
+                <button>Subscribe Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 PetPalooza. All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>

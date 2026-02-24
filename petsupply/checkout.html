@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPalooza - Checkout</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+    background:#e6e6e6;
+    padding:8px 8%;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    background:#1f4ed8;
+    padding:15px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    color:#fff;
+    font-size:22px;
+    font-weight:600;
+}
+
+.search-box{
+    width:35%;
+    padding:10px 15px;
+    border-radius:25px;
+    border:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:#ffde59;
+}
+
+.cart{
+    position:relative;
+}
+
+.cart span{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:#ffde59;
+    color:#000;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:50%;
+}
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb-section{
+    background:#f3f3f3;
+    padding:15px 0;
+}
+
+.breadcrumb{
+    font-size:14px;
+    color:#555;
+}
+
+.breadcrumb a{
+    text-decoration:none;
+    color:#333;
+}
+
+.breadcrumb a:hover{
+    color:#1f4ed8;
+}
+
+/* ================= PAGE TITLE ================= */
+.page-title-section{
+    background:#fff;
+    padding:30px 0;
+    text-align:center;
+}
+
+.page-title{
+    font-size:28px;
+    font-weight:700;
+}
+
+/* ================= CHECKOUT LAYOUT ================= */
+.checkout-section{
+    padding:50px 0;
+}
+
+.checkout-container{
+    width:85%;
+    margin:auto;
+    display:flex;
+    gap:40px;
+}
+
+/* LEFT SIDE */
+.checkout-left{
+    flex:2;
+    background:#fff;
+    padding:30px;
+    border-radius:8px;
+}
+
+.form-section{
+    margin-bottom:30px;
+}
+
+.form-section h2{
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+}
+
+.checkbox{
+    font-size:14px;
+    color:#555;
+}
+
+.checkbox input{
+    width:auto;
+    margin-right:8px;
+}
+
+.payment-option{
+    border:1px solid #ddd;
+    padding:15px;
+    border-radius:6px;
+    margin-bottom:10px;
+}
+
+.payment-option.active{
+    border-color:#1f4ed8;
+    background:#f0f4ff;
+}
+
+.payment-logos img{
+    height:25px;
+    margin-right:10px;
+    margin-top:10px;
+}
+
+.order-btn{
+    width:100%;
+    padding:15px;
+    background:#1f4ed8;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.order-btn:hover{
+    background:#163a8a;
+}
+
+/* RIGHT SIDE */
+.checkout-right{
+    flex:1;
+}
+
+.summary-card{
+    background:#85f08e;
+    padding:25px;
+    border-radius:10px;
+}
+
+.summary-card h2{
+    margin-bottom:20px;
+}
+
+.product-summary{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.product-summary img{
+    width:80px;
+}
+
+.discount-section{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.discount-section button{
+    background:#1f4ed8;
+    color:#fff;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.price-details p{
+    display:flex;
+    justify-content:space-between;
+    margin:8px 0;
+}
+
+.price-details hr{
+    margin:15px 0;
+}
+
+.total{
+    font-weight:700;
+    font-size:18px;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#1f4ed8;
+    color:#fff;
+    padding:50px 8%;
+    margin-top:60px;
+}
+
+.footer-columns{
+    display:flex;
+    justify-content:space-between;
+}
+
+.footer h4{
+    margin-bottom:15px;
+}
+
+.footer p{
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div>📞 +91-1234567890</div>
+    <div>✉ support@petpalooza.com</div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">PetPalooza</div>
+    <input type="text" class="search-box" placeholder="Search for products">
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Log In</a>
+        <div class="cart">
+            <a href="#">🛒</a>
+            <span>1</span>
+        </div>
+    </div>
+</div>
+
+<!-- BREADCRUMB -->
+<section class="breadcrumb-section">
+    <div class="container">
+        <p class="breadcrumb">
+            <a href="#">Home</a> /
+            <a href="#">Dog</a> /
+            <a href="#">Turkey, Chickpea & Sweet Potato</a> /
+            <a href="#">Small Breed 2Kg</a> /
+            <a href="#">Cart</a> /
+            <strong>Checkout</strong>
+        </p>
+    </div>
+</section>
+
+<!-- PAGE TITLE -->
+<section class="page-title-section">
+    <h1 class="page-title">Checkout</h1>
+</section>
+
+<!-- CHECKOUT SECTION -->
+<section class="checkout-section">
+<div class="checkout-container">
+
+<!-- LEFT -->
+<div class="checkout-left">
+
+<div class="form-section">
+<h2>Contact</h2>
+<input type="email" placeholder="Email (for order updates)">
+<label class="checkbox">
+<input type="checkbox">
+Send me order updates, news and offers on Email and WhatsApp
+</label>
+</div>
+
+<div class="form-section">
+<h2>Delivery</h2>
+<input type="text" placeholder="Country / Region">
+<div class="row">
+<input type="text" placeholder="First name">
+<input type="text" placeholder="Last name">
+</div>
+<input type="text" placeholder="Address">
+<input type="text" placeholder="Apartment/Suite (Optional)">
+<div class="row">
+<input type="text" placeholder="City">
+<input type="text" placeholder="State">
+<input type="text" placeholder="Pincode">
+</div>
+<input type="tel" placeholder="Phone">
+<label class="checkbox">
+<input type="checkbox">
+Save this information for next time
+</label>
+</div>
+
+<div class="form-section">
+<h2>Choose your payment method</h2>
+
+<div class="payment-option active">
+<input type="radio" name="payment" checked>
+Secure transaction (UPI, Cards, Wallets, Net banking)
+</div>
+
+<div class="payment-option">
+<input type="radio" name="payment">
+Cash on Delivery
+</div>
+
+</div>
+
+<button class="order-btn">Order Now</button>
+
+</div>
+
+<!-- RIGHT -->
+<div class="checkout-right">
+<div class="summary-card">
+
+<h2>Order summary</h2>
+
+<div class="product-summary">
+<img src="https://via.placeholder.com/80">
+<div>
+<p><strong>Turkey, Chickpea & Sweet Potato Small Breed 2Kg</strong></p>
+<p>MRP: ₹1,899</p>
+<p>Quantity: 1</p>
+<p>Size: 2Kg</p>
+</div>
+</div>
+
+<div class="discount-section">
+<input type="text" placeholder="Discount code or gift card">
+<button>Apply</button>
+</div>
+
+<div class="price-details">
+<p>Subtotal <span>₹1,899</span></p>
+<p>Shipping <span>₹99</span></p>
+<hr>
+<p class="total">Total <span>₹1,998</span></p>
+<small>CGST/SGST included</small>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-columns">
+<div>
+<h4>PetPalooza</h4>
+<p>About Us</p>
+<p>Contact Us</p>
+<p>Shop</p>
+<p>Blog</p>
+</div>
+
+<div>
+<h4>Categories</h4>
+<p>Dog</p>
+<p>Cat</p>
+<p>Fish</p>
+<p>Rats</p>
+<p>Hamsters</p>
+</div>
+
+<div>
+<h4>Support</h4>
+<p>Privacy policy</p>
+<p>Shipping policy</p>
+<p>Terms & conditions</p>
+</div>
+
+<div>
+<h4>Get in Touch</h4>
+<p>+91-1234567890</p>
+<p>support@petpalooza.com</p>
+</div>
+</div>
+</footer>
+
+</body>
+</html>

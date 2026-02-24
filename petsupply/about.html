@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPalooza - About</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f3f3f3;
+    color:#222;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+    background:#e6e6e6;
+    padding:8px 8%;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    color:#333;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    background:#1f4ed8;
+    padding:15px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    color:#fff;
+    font-size:22px;
+    font-weight:600;
+}
+
+.search-box{
+    width:35%;
+    padding:10px 15px;
+    border-radius:25px;
+    border:none;
+    outline:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ffd200;
+}
+
+.cart{
+    position:relative;
+}
+
+.cart span{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:#ffd200;
+    color:#000;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:50%;
+}
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb{
+    background:#f5f5f5;
+    padding:12px 8%;
+    font-size:14px;
+}
+
+.breadcrumb a{
+    text-decoration:none;
+    color:#1f4ed8;
+}
+
+.breadcrumb span{
+    margin:0 6px;
+}
+
+.current{
+    color:#333;
+    font-weight:500;
+}
+
+/* ================= MISSION HERO ================= */
+.mission-hero{
+    height:500px;
+    background:url('https://images.unsplash.com/photo-1552053831-71594a27632d') center/cover no-repeat;
+    position:relative;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.55);
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 10%;
+}
+
+.mission-content{
+    max-width:800px;
+    color:#fff;
+}
+
+.mission-content h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.mission-content p{
+    line-height:1.8;
+}
+
+/* ================= FEATURES ================= */
+.features-section{
+    padding:80px 8%;
+    background:#f3f3f3;
+}
+
+.features-container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+}
+
+.feature-card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.feature-card h3{
+    margin:20px 0 15px;
+    font-size:22px;
+}
+
+.feature-card button{
+    background:#2E7D32;
+    color:#fff;
+    border:none;
+    padding:12px 28px;
+    border-radius:25px;
+    margin-bottom:25px;
+    cursor:pointer;
+}
+
+.feature-card button:hover{
+    background:#256428;
+}
+
+/* ================= PROMO SECTION ================= */
+.promo-section{
+    padding:70px 8%;
+    background:#f3f3f3;
+}
+
+.promo-container{
+    display:flex;
+    align-items:center;
+    gap:40px;
+}
+
+.promo-text{
+    flex:1;
+    background:#2E7D32;
+    color:#fff;
+    padding:40px;
+    border-radius:10px;
+}
+
+.promo-image{
+    flex:1;
+}
+
+.promo-image img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* ================= ABOUT BANNER ================= */
+.about-section{
+    background:#2E7D32;
+    padding:80px 10%;
+    text-align:center;
+    color:#fff;
+}
+
+.about-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.about-section h2{
+    font-size:38px;
+    margin-bottom:25px;
+}
+
+.about-section p{
+    line-height:1.8;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#1f4ed8;
+    color:#fff;
+    padding:60px 8% 20px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer-col h3,
+.footer-col h4{
+    margin-bottom:15px;
+}
+
+.footer-col ul{
+    list-style:none;
+}
+
+.footer-col ul li{
+    margin-bottom:8px;
+}
+
+.footer-col ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-size:14px;
+}
+
+.footer-col ul li a:hover{
+    color:#ffd200;
+}
+
+.social-icons a{
+    margin-right:10px;
+    font-size:18px;
+    color:#fff;
+}
+
+.subscribe-box{
+    margin-top:10px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.subscribe-box input{
+    padding:8px;
+    border:none;
+    border-radius:4px;
+}
+
+.subscribe-box button{
+    background:#ffd200;
+    color:#000;
+    border:none;
+    padding:8px;
+    font-weight:600;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:40px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,0.3);
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div>📞 +91-1234567890</div>
+    <div>✉ support@petpalooza.com</div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">PetPalooza</div>
+    <input type="text" class="search-box" placeholder="Search for products">
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Log In</a>
+        <div class="cart">
+            <a href="cart.html">🛒</a>
+            <span>1</span>
+        </div>
+    </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span class="current">About</span>
+</div>
+
+<!-- MISSION -->
+<section class="mission-hero">
+    <div class="overlay">
+        <div class="mission-content">
+            <h1>Our Mission</h1>
+            <p>Our mission is to provide quality products and services that enhance the lives of pets and the people who love them.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+    <div class="features-container">
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b">
+            <h3>Our Story</h3>
+            <button>Learn More</button>
+        </div>
+
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+            <h3>Media Resources</h3>
+            <button>Explore</button>
+        </div>
+
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b">
+            <h3>Charities</h3>
+            <button>Support Now</button>
+        </div>
+    </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo-section">
+    <div class="promo-container">
+        <div class="promo-text">
+            <h2>10 Reasons to Love #LifeAtPetSmart</h2>
+            <p>Since 2020, we’ve committed over $250 million to increased wages and benefits to ensure the well-being of our associates.</p>
+        </div>
+        <div class="promo-image">
+            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a">
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT TAGLINE -->
+<section class="about-section">
+    <div class="about-container">
+        <h2>ANYTHING for PETS®</h2>
+        <p>We provide high-quality products and services that support the health and happiness of pets.</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3>PetPalooza</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Shop</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="#">Dog</a></li>
+                <li><a href="#">Cat</a></li>
+                <li><a href="#">Fish</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Subscribe</h4>
+            <div class="subscribe-box">
+                <input type="email" placeholder="Email">
+                <button>Subscribe Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 PetPalooza. All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>

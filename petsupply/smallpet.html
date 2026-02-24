@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Small Pets - PetPalooza</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+body{
+    background:#f3f3f3;
+}
+.container{
+    width:90%;
+    margin:auto;
+}
+
+/* ================= TOP BAR ================= */
+/* ================= TOP BAR ================= */
+.top-bar{
+    background:#f1f1f1;
+    padding:8px 0;
+    font-size:14px;
+}
+.top-bar .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.contact-info{
+    display:flex;
+    gap:30px;
+    color:#333;
+}
+.top-links{
+    display:flex;
+    gap:20px;
+}
+.top-links a{
+    text-decoration:none;
+    color:#333;
+    font-size:13px;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    background:#2e5bd3;
+    padding:15px 0;
+    color:white;
+}
+.nav-flex{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+.search-bar input{
+    width:350px;
+    padding:9px 18px;
+    border-radius:25px;
+    border:none;
+    outline:none;
+}
+.nav-links{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    transition:0.3s;
+}
+.nav-links a:hover{
+    color:#ffd200;
+}
+
+/* ================= CATEGORY MENU ================= */
+.category-menu{
+    background:#1f4db8;
+    padding:12px 0;
+}
+.category-menu .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.category-menu ul{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+.category-menu a{
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+    transition:0.3s;
+}
+.category-menu a:hover{
+    color:#ffd200;
+}
+.category-menu .active{
+    font-weight:bold;
+}
+
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb{
+    margin:20px 0;
+    font-size:14px;
+    color:#555;
+}
+
+/* ================= FILTER & SORT ================= */
+.top-actions{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+.btn-light{
+    background:white;
+    border:1px solid #ccc;
+    padding:8px 15px;
+    cursor:pointer;
+}
+
+/* ================= MAIN LAYOUT ================= */
+.page-wrapper{
+    display:flex;
+    gap:30px;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    width:25%;
+}
+.sidebar h3{
+    margin-bottom:15px;
+}
+.category-card{
+    margin-bottom:25px;
+}
+.category-card img{
+    width:100%;
+    border-radius:5px;
+}
+.category-card h4{
+    margin-top:8px;
+}
+.category-card p{
+    font-size:13px;
+    color:#555;
+}
+
+/* ================= PRODUCTS ================= */
+.product-area{
+    width:75%;
+}
+.product-area h2{
+    margin-bottom:20px;
+}
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+}
+.product-card{
+    background:white;
+    border:1px solid #ddd;
+    padding:20px;
+    text-align:center;
+}
+.product-card img{
+    width:150px;
+    height:150px;
+    object-fit:contain;
+    margin-bottom:10px;
+}
+.product-card h4{
+    font-size:14px;
+    margin-bottom:5px;
+}
+.rating{
+    color:gold;
+    font-size:14px;
+}
+.price{
+    font-weight:bold;
+    margin:8px 0;
+}
+.weight{
+    background:black;
+    color:white;
+    font-size:12px;
+    padding:4px 8px;
+    display:inline-block;
+    margin-bottom:10px;
+}
+.add-btn{
+    background:#2e5bd3;
+    color:white;
+    border:none;
+    padding:8px;
+    width:100%;
+    border-radius:4px;
+    cursor:pointer;
+}
+.add-btn:hover{
+    background:#1f44a8;
+}
+
+/* ================= PAGINATION ================= */
+.pagination{
+    margin-top:30px;
+    text-align:right;
+}
+.pagination span{
+    margin:0 5px;
+    cursor:pointer;
+}
+.active-page{
+    background:#2e5bd3;
+    color:white;
+    padding:5px 8px;
+    border-radius:3px;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#2e5bd3;
+    color:white;
+    padding:40px 0;
+    margin-top:50px;
+}
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+.footer h4{
+    margin-bottom:15px;
+}
+.footer ul{
+    list-style:none;
+}
+.footer ul li{
+    margin-bottom:8px;
+    font-size:14px;
+}
+.subscribe input{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+}
+.subscribe button{
+    width:100%;
+    padding:8px;
+    border:none;
+    background:white;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    
+    <div class="container">
+        <div class="contact-info">
+            <span>📞 +91-1234567890</span>
+            <span>✉ support@petpalooza.com</span>
+        </div>
+        <div class="top-links">
+            <a href="#">Track Order</a>
+            <a href="#">Help</a>
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">PetPalooza</div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands and more">
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Log In</a>
+            <a href="cart.html">🛒 Cart</a>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORY NAV -->
+<div class="category-menu">
+    <div class="container">
+        <ul>
+            <li><a href="dog.html">Dog</a></li>
+            <li><a href="cat.html">Cat</a></li>
+            <li><a href="small-pets.html" class="active">Small Pets</a></li>
+            <li><a href="pet-service.html">Pet Service</a></li>
+            <li><a href="shop-by-brand.html">Shop by Brand</a></li>
+            <li><a href="shop-by-breed.html">Shop by Breed</a></li>
+            <li><a href="consultvet.html">Consult a Vet</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="breadcrumb">Home / Small pets</div>
+
+    <div class="top-actions">
+        <button class="btn-light">⚙ Filters</button>
+        <button class="btn-light">Sort by ▾</button>
+    </div>
+
+    <div class="page-wrapper">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h3>Top Deals</h3>
+
+            <div class="category-card">
+                <img src="hamster.jpg">
+                <h4>Hamsters</h4>
+                <p>Food and box</p>
+            </div>
+
+            <div class="category-card">
+                <img src="rabbit.jpg">
+                <h4>Rabbits</h4>
+                <p>Foods and box</p>
+            </div>
+
+            <div class="category-card">
+                <img src="rat.jpg">
+                <h4>Rat</h4>
+                <p>Rats foods are available</p>
+            </div>
+
+            <div class="category-card">
+                <img src="fish.jpg">
+                <h4>Fish</h4>
+                <p>All types of fish food are available</p>
+            </div>
+
+            <div class="category-card">
+                <img src="guinea.jpg">
+                <h4>Guinea pigs</h4>
+                <p>Guinea pig food and water bottle</p>
+            </div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="product-area">
+            <h2>Small animals</h2>
+
+            <div class="product-grid">
+
+                <!-- 9 PRODUCT CARDS -->
+                <div class="product-card">
+                    <img src="product1.jpg">
+                    <h4>Chipsi Sunshine Hay For Small Pets</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 4</div>
+                    <div class="weight">1 kg</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="product2.jpg">
+                    <h4>Chipsi Classic Small Animal Litter</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 3</div>
+                    <div class="weight">1 kg</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="product3.jpg">
+                    <h4>Trixie Pico Transport Box</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 1</div>
+                    <div class="weight">Small</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="product4.jpg">
+                    <h4>Vitapol Economic Food For Guinea Pigs</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 5</div>
+                    <div class="weight">1.2 kg</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="product5.jpg">
+                    <h4>Vitapol Economic Food For Rabbits</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 5</div>
+                    <div class="weight">1.2 kg</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="product6.jpg">
+                    <h4>Vitapol Economic Food For Cockatiel</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 5</div>
+                    <div class="weight">1.2 kg</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="product7.jpg">
+                    <h4>Vitapol Economic Food For Hamster</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 4</div>
+                    <div class="weight">1.2 kg</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="product8.jpg">
+                    <h4>Me-O Delite Tuna With Cheese</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 3</div>
+                    <div class="weight">397 g</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="product9.jpg">
+                    <h4>Trixie Water Bottle For Guinea Pigs</h4>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">₹ 2</div>
+                    <div class="weight">250 ml</div>
+                    <button class="add-btn">Add to</button>
+                </div>
+
+            </div>
+
+            <div class="pagination">
+                Page
+                <span class="active-page">1</span>
+                <span>2</span>
+                <span>3</span>
+                <span>4</span>
+                <span>5</span>
+                <span>…</span>
+                <span>9</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="container footer-grid">
+        <div>
+            <h4>PetPalooza</h4>
+            <ul>
+                <li>About Us</li>
+                <li>Contact Us</li>
+                <li>Shop</li>
+                <li>Blog</li>
+                <li>FAQ</li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Categories</h4>
+            <ul>
+                <li>Dog</li>
+                <li>Cat</li>
+                <li>Fish</li>
+                <li>Rats</li>
+                <li>Rabbits</li>
+                <li>Hamsters</li>
+                <li>Guinea pigs</li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Support</h4>
+            <ul>
+                <li>Privacy policy</li>
+                <li>Refund & returns policy</li>
+                <li>Shipping policy</li>
+                <li>Terms & conditions</li>
+            </ul>
+        </div>
+
+        <div class="subscribe">
+            <h4>For Subscribe</h4>
+            <input type="text" placeholder="Email">
+            <button>Subscribe Now</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPalooza - Order Confirmation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar{
+    background:#f1f1f1;
+    padding:8px 5%;
+    font-size:14px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    background:#1f4db8;
+    color:white;
+}
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 5%;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+}
+
+.search-bar input{
+    width:280px;
+    padding:8px 15px;
+    border-radius:20px;
+    border:none;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+}
+
+.nav-links a:hover{
+    color:#ffd200;
+}
+
+.cart{
+    position:relative;
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-12px;
+    background:#ffd200;
+    color:black;
+    font-size:11px;
+    padding:3px 6px;
+    border-radius:50%;
+}
+
+/* Category Menu */
+.category-menu{
+    padding:10px 5%;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+.category-menu ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+.category-menu a{
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+}
+
+.category-menu a:hover{
+    color:#ffd200;
+}
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb-section{
+    background:#f3f3f3;
+    padding:15px 0;
+}
+
+.breadcrumb{
+    font-size:14px;
+    color:#555;
+}
+
+.breadcrumb a{
+    text-decoration:none;
+    color:#333;
+}
+
+.breadcrumb a:hover{
+    color:#1f4db8;
+}
+
+/* ================= CONFIRMATION SECTION ================= */
+.confirm-section{
+    padding:60px 0;
+    display:flex;
+    justify-content:center;
+}
+
+.confirm-card{
+    background:#8ee08f;
+    width:600px;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.confirm-card h1{
+    text-align:center;
+    margin-bottom:15px;
+    font-size:26px;
+}
+
+.confirm-card p{
+    text-align:center;
+    font-size:14px;
+    margin-bottom:25px;
+    color:#222;
+}
+
+.billing{
+    margin-top:20px;
+}
+
+.billing h3{
+    margin-bottom:15px;
+}
+
+.billing-row{
+    display:flex;
+    margin-bottom:8px;
+}
+
+.billing-row span:first-child{
+    width:120px;
+    font-weight:500;
+}
+
+.back-btn{
+    display:block;
+    margin:30px auto 0;
+    padding:12px 40px;
+    background:#1f4db8;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.back-btn:hover{
+    background:#163a8a;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#1f4db8;
+    color:white;
+    padding:60px 8% 20px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer-col h3,
+.footer-col h4{
+    margin-bottom:15px;
+}
+
+.footer-col ul{
+    list-style:none;
+}
+
+.footer-col ul li{
+    margin-bottom:8px;
+}
+
+.footer-col ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+}
+
+.footer-col ul li a:hover{
+    color:#ffd200;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:40px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,0.3);
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div>📞 +91-1234567890</div>
+    <div>✉ support@petpalooza.com</div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">PetPalooza</div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Log In</a></li>
+            <li class="cart">
+                <a href="#">Cart</a>
+                <span class="cart-count">1</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="category-menu">
+        <ul>
+            <li><a href="#">Dog</a></li>
+            <li><a href="#">Cat</a></li>
+            <li><a href="#">Small Pets</a></li>
+            <li><a href="#">Pet Service</a></li>
+            <li><a href="#">Shop by Brand</a></li>
+            <li><a href="#">Shop by Breed</a></li>
+            <li><a href="#">Consult a Vet</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<section class="breadcrumb-section">
+    <div class="container">
+        <p class="breadcrumb">
+            <a href="#">Home</a> /
+            <a href="#">Dog</a> /
+            <a href="#">Turkey, Chickpea & Sweet Potato</a> /
+            <a href="#">Small Breed 2Kg</a> /
+            <a href="#">Cart</a> /
+            <a href="#">Checkout</a> /
+            <strong>Order Completion</strong>
+        </p>
+    </div>
+</section>
+
+<!-- CONFIRMATION -->
+<section class="confirm-section">
+    <div class="confirm-card">
+
+        <h1>Thank you for your purchase!</h1>
+
+        <p>
+            Your order will be processed within 24 hours during working days.
+            We will notify you by email once your order has been shipped.
+        </p>
+
+        <div class="billing">
+            <h3>Billing address</h3>
+
+            <div class="billing-row"><span>Name</span><span>Priya</span></div>
+            <div class="billing-row"><span>Address</span><span>23/56, East Street, Chennai 627800</span></div>
+            <div class="billing-row"><span>Phone</span><span>1234567890</span></div>
+            <div class="billing-row"><span>Email</span><span>name@gmail.com</span></div>
+        </div>
+
+        <button class="back-btn">Back</button>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h3>PetPalooza</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="#">Dog</a></li>
+                <li><a href="#">Cat</a></li>
+                <li><a href="#">Fish</a></li>
+                <li><a href="#">Rats</a></li>
+                <li><a href="#">Rabbits</a></li>
+                <li><a href="#">Hamsters</a></li>
+                <li><a href="#">Guinea pigs</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Refund & Returns Policy</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Get in Touch</h4>
+            <p>📞 +91-1234567890</p>
+            <p>✉ support@petpalooza.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 PetPalooza. All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>
